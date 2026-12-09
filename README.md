@@ -1,120 +1,101 @@
 
-# 🌿 Plant Disease Detection Using Deep Learning
+# 🌱 Plant Disease Detection Using Deep Learning
 
-<div align="center">
-
-![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![TensorFlow](https://img.shields.io/badge/TensorFlow-FF6F00?style=for-the-badge&logo=tensorflow&logoColor=white)
-![Keras](https://img.shields.io/badge/Keras-D00000?style=for-the-badge&logo=keras&logoColor=white)
-![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)
-![Deep Learning](https://img.shields.io/badge/Deep_Learning-7B2FFF?style=for-the-badge)
-
-**An image-based plant disease classification system powered by EfficientNetB0 and Deep Learning.**
-
-</div>
+<p align="center">
+  <b>Deep Learning | Computer Vision | TensorFlow | EfficientNetB0 | Streamlit</b>
+</p>
 
 ---
 
 ## 📌 Project Overview
 
-Plant diseases can significantly affect agricultural productivity and crop quality. Early identification of plant diseases can help farmers and agricultural professionals make better decisions.
+Plant Disease Detection is a Deep Learning-based project developed to identify plant diseases from leaf images using image classification techniques.
 
-This project develops a Deep Learning-based image classification system that identifies plant diseases from leaf images using the **EfficientNetB0** architecture.
+The project uses the PlantVillage dataset and an EfficientNetB0-based Convolutional Neural Network (CNN) architecture to classify plant leaf images into 38 different categories.
 
-The model is trained on the PlantVillage dataset containing 38 plant disease and healthy leaf categories.
-
-The project also includes a Streamlit web application that allows users to upload leaf images and obtain model predictions.
-
-## 🎯 Project Objectives
-
-- Develop an automated plant disease classification system.
-- Apply Transfer Learning using EfficientNetB0.
-- Classify plant leaf images into 38 categories.
-- Evaluate model performance using validation accuracy.
-- Build an interactive application using Streamlit.
-- Explore practical applications of Deep Learning in agriculture.
+The trained model achieved **95.86% validation accuracy**, and a Streamlit application provides an interactive interface for uploading leaf images and obtaining predictions.
 
 ---
 
-## 📂 Dataset Information
+## 🎯 Project Objectives
 
-**Dataset:** PlantVillage
+- Analyze plant leaf images for disease classification.
+- Work with a large agricultural image dataset.
+- Perform image preprocessing and preparation.
+- Develop a Deep Learning image classification model.
+- Apply transfer learning using EfficientNetB0.
+- Train and evaluate the model.
+- Classify plant leaves into 38 categories.
+- Develop an interactive Streamlit application.
 
-| Dataset Details | Information |
-|---|---:|
-| Total Images | 54,305 |
-| Number of Classes | 38 |
-| Training Images | 43,444 |
-| Validation Images | 10,861 |
-| Image Size | 224 × 224 |
-| Image Channels | 3 (RGB) |
+---
 
-The dataset contains images of healthy and diseased leaves from different plant species.
+## 📊 Dataset Information
+
+- **Dataset:** PlantVillage
+- **Total Images:** 54,305
+- **Number of Classes:** 38
+- **Training Images:** 43,444
+- **Validation Images:** 10,861
+- **Image Input Shape:** 224 × 224 × 3
+- **Problem Type:** Multi-Class Image Classification
+
+The dataset contains images of healthy and diseased plant leaves across different categories.
 
 ---
 
 ## ⚙️ Technical Approach
 
-### 1. Data Preparation
+### 1. Dataset Preparation
 
-- Loaded and organised the PlantVillage dataset.
-- Resized images to 224 × 224 pixels.
-- Prepared RGB image inputs.
-- Applied image preprocessing and augmentation.
+Used the PlantVillage dataset containing 54,305 plant leaf images across 38 classes.
 
-### 2. Model Development
+### 2. Image Preprocessing
 
-**Architecture: EfficientNetB0**
+Prepared images with a target input size of 224 × 224 × 3 for the EfficientNetB0 architecture.
 
-- Used Transfer Learning.
-- Adapted the pretrained architecture for 38 output classes.
-- Fine-tuned the model to improve classification performance.
-- Saved the trained model for application inference.
+### 3. Data Splitting
 
-### 3. Model Evaluation
+Organized the dataset into training and validation sets.
 
-Evaluated the model using validation data.
+- Training: 43,444 images
+- Validation: 10,861 images
 
-Key evaluation areas:
+### 4. Model Development
 
-- Validation Accuracy
-- Classification Performance
-- Model Predictions
-- Class-wise Disease Recognition
+Implemented EfficientNetB0 for multi-class plant disease image classification.
 
-### 4. Application Development
+### 5. Model Training
 
-Developed an interactive Streamlit application.
+Trained and fine-tuned the model using TensorFlow and Keras.
 
-Main functionality:
+### 6. Model Evaluation
 
-- Upload plant leaf images.
-- Process images for model inference.
-- Predict the corresponding plant disease category.
-- Display prediction results.
+Evaluated the trained model using validation accuracy.
+
+### 7. Model Saving
+
+Saved the trained model and supporting class information for application use.
+
+### 8. Application Development
+
+Developed a Streamlit application that allows users to upload plant leaf images and receive predicted disease categories.
 
 ---
 
-## 📊 Model Performance
+## 📈 Model Performance & Results
 
-<div align="center">
+**Model Architecture:** EfficientNetB0
 
-<img src="https://img.shields.io/badge/VALIDATION_ACCURACY-95.86%25-00C853?style=for-the-badge"/>
+**Framework:** TensorFlow / Keras
 
-<br/><br/>
+**Classification Classes:** 38
 
-| Metric | Result |
-|---|---|
-| Model Architecture | EfficientNetB0 |
-| Classification Classes | 38 |
-| Training Samples | 43,444 |
-| Validation Samples | 10,861 |
-| Validation Accuracy | **95.86%** |
-| Input Resolution | 224 × 224 × 3 |
+**Validation Accuracy:** 95.86%
 
-</div>
+The fine-tuned EfficientNetB0 model achieved **95.86% validation accuracy** on the validation dataset.
 
-**Key Achievement:** Achieved 95.86% validation accuracy using an EfficientNetB0-based Deep Learning model across 38 plant disease categories.
+This demonstrates the model's ability to classify plant leaf images across the 38 supported categories.
 
 ---
 
@@ -122,18 +103,18 @@ Main functionality:
 
 | Category | Technologies |
 |---|---|
-| Programming | Python |
+| Programming Language | Python |
 | Deep Learning | TensorFlow, Keras |
-| Architecture | EfficientNetB0 |
-| Data Processing | NumPy |
-| Image Processing | Image preprocessing and augmentation |
-| Web Application | Streamlit |
+| Model Architecture | EfficientNetB0 |
+| Image Processing | Image Classification |
+| Data Analysis | NumPy, Pandas |
+| Application | Streamlit |
 | Development | Jupyter Notebook, VS Code |
 | Version Control | Git, GitHub |
 
 ---
 
-## 📁 Project Structure
+## 📂 Project Structure
 
 ```text
 plant-disease-detection/
@@ -142,70 +123,82 @@ plant-disease-detection/
 │   └── plant_disease_v2/
 │       ├── best_model_finetuned.keras
 │       ├── class_names.json
-│       └── model weights
+│       └── ...
 │
+├── app/
+│   └── ...
+│
+├── requirements.txt
 ├── README.md
-│
-└── Application and training files
+└── ...
 ```
 
-*Note: The model directory shown above represents the saved model artifacts. The complete repository may contain additional files and folders.*
+*Note: Adjust the folder and file names above according to your actual repository structure.*
 
 ---
 
-## 🚀 Key Skills Demonstrated
+## 💡 Key Skills Demonstrated
 
+- Exploratory Data Understanding
+- Image Data Preprocessing
 - Deep Learning
-- Computer Vision
+- Convolutional Neural Networks
 - Transfer Learning
 - EfficientNetB0
-- Image Classification
-- Image Preprocessing
-- Data Augmentation
-- Model Training and Evaluation
 - TensorFlow and Keras
+- Multi-Class Classification
+- Model Training and Evaluation
+- Model Saving and Loading
 - Streamlit Application Development
+- Git and GitHub
 
 ---
 
-## 🌱 Real-World Applications
+## 🌍 Potential Real-World Applications
 
-- Agricultural image classification.
-- Preliminary plant disease identification.
-- AI-based agricultural research.
-- Smart farming applications.
-- Educational demonstrations of Computer Vision.
+- Plant disease image classification
+- Agricultural disease identification support
+- Crop health monitoring research
+- Agricultural image analysis
+- AI-based agricultural research applications
 
-**Note:** Model predictions are intended for informational and educational purposes and should not replace professional agricultural diagnosis.
+*This project is an educational classification system. Its predictions should not be treated as a definitive agricultural diagnosis.*
 
 ---
 
-## 🔮 Future Improvements
+## 🚀 Future Improvements
 
-- Improve class-wise model evaluation.
-- Explore additional model architectures.
-- Enhance prediction visualisation.
-- Improve application usability.
-- Investigate explainable AI techniques.
+- Expand the dataset with additional plant images.
+- Improve model generalization across different image conditions.
+- Experiment with additional Deep Learning architectures.
+- Enhance the Streamlit user interface.
+- Explore mobile-friendly deployment.
+- Evaluate model performance on external images.
 
 ---
 
 ## 👨‍💻 Author
 
-**Vinayak Kumar**
+<div align="center">
 
-Aspiring Junior Data Scientist | Machine Learning | Deep Learning
+### Vinayak Kumar
 
-- GitHub: [kumarvinayak10012004-glitch](https://github.com/kumarvinayak10012004-glitch)
-- LinkedIn: [Vinayak Kumar](https://www.linkedin.com/in/vinayak-kumar-561757377/)
-- Portfolio: [Visit Portfolio](https://kumarvinayak10012004-glitch.github.io/vinayak-portfolio/)
+**JUNIOR DATA SCIENTIST**
+
+<a href="https://github.com/kumarvinayak10012004-glitch">GitHub</a>
+&nbsp; · &nbsp;
+<a href="https://www.linkedin.com/in/vinayak-kumar-561757377/">LinkedIn</a>
+&nbsp; · &nbsp;
+<a href="https://kumarvinayak10012004-glitch.github.io/vinayak-portfolio/">Portfolio</a>
+&nbsp; · &nbsp;
+<a href="mailto:kumarvinayak10012004@gmail.com">Email</a>
+
+</div>
 
 ---
 
-<div align="center">
-
-### ⭐ If you find this project interesting, consider giving it a star!
-
-**LEARN • EXPERIMENT • BUILD • IMPROVE**
-
-</div>
+<p align="center">
+  <b>LEARN • EXPERIMENT • BUILD • IMPROVE</b>
+  <br/>
+  ⭐ If you find this project useful, consider giving it a star!
+</p>
