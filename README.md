@@ -1,169 +1,211 @@
-# 🌿 Automated Plant Disease Detection Using Deep Learning
+
+# 🌿 Plant Disease Detection Using Deep Learning
+
+<div align="center">
+
+![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![TensorFlow](https://img.shields.io/badge/TensorFlow-FF6F00?style=for-the-badge&logo=tensorflow&logoColor=white)
+![Keras](https://img.shields.io/badge/Keras-D00000?style=for-the-badge&logo=keras&logoColor=white)
+![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)
+![Deep Learning](https://img.shields.io/badge/Deep_Learning-7B2FFF?style=for-the-badge)
+
+**An image-based plant disease classification system powered by EfficientNetB0 and Deep Learning.**
+
+</div>
+
+---
 
 ## 📌 Project Overview
-Plant diseases significantly impact agricultural productivity and global food security. Traditional manual inspection methods are time-consuming, subjective, and error-prone.  
-This project presents an **AI-powered plant disease detection system** that uses **Deep Learning and Computer Vision** to identify plant diseases from leaf images and provide **real-time predictions** via a **web application**.
 
-The system is designed to be **lightweight, accurate, and user-friendly**, making it suitable for farmers, agri-tech startups, educational institutions, and rural communities.
+Plant diseases can significantly affect agricultural productivity and crop quality. Early identification of plant diseases can help farmers and agricultural professionals make better decisions.
 
----
+This project develops a Deep Learning-based image classification system that identifies plant diseases from leaf images using the **EfficientNetB0** architecture.
 
-## 🎯 Problem Statement
-Develop a deep learning-based web application that:
-- Accepts leaf images from users
-- Predicts the plant disease accurately
-- Displays confidence scores and visual explanations (Grad-CAM)
-- Provides actionable treatment recommendations
-- Is deployable on cloud platforms for real-time access
+The model is trained on the PlantVillage dataset containing 38 plant disease and healthy leaf categories.
 
----
+The project also includes a Streamlit web application that allows users to upload leaf images and obtain model predictions.
 
-## 🧠 Skills Gained
-- Image preprocessing & augmentation
-- CNN architecture design
-- Transfer Learning (ResNet, EfficientNet, VGG16)
-- Model evaluation & visualization
-- Grad-CAM explainability
-- Web app development (Streamlit / Flask)
-- Model deployment & cloud hosting
+## 🎯 Project Objectives
+
+- Develop an automated plant disease classification system.
+- Apply Transfer Learning using EfficientNetB0.
+- Classify plant leaf images into 38 categories.
+- Evaluate model performance using validation accuracy.
+- Build an interactive application using Streamlit.
+- Explore practical applications of Deep Learning in agriculture.
 
 ---
 
-## 🏢 Domain
-**Computer Vision | Deep Learning | Agriculture Technology (AgriTech)**
+## 📂 Dataset Information
+
+**Dataset:** PlantVillage
+
+| Dataset Details | Information |
+|---|---:|
+| Total Images | 54,305 |
+| Number of Classes | 38 |
+| Training Images | 43,444 |
+| Validation Images | 10,861 |
+| Image Size | 224 × 224 |
+| Image Channels | 3 (RGB) |
+
+The dataset contains images of healthy and diseased leaves from different plant species.
 
 ---
 
-## 💼 Business Use Cases
-- 👨‍🌾 **Farmers** – Instant disease detection from leaf images  
-- 🚜 **Agri-Tech Startups** – AI-driven crop advisory systems  
-- 🎓 **Education** – Teaching AI applications in agriculture  
-- 🌍 **Rural Communities** – Affordable disease diagnosis tools  
+## ⚙️ Technical Approach
+
+### 1. Data Preparation
+
+- Loaded and organised the PlantVillage dataset.
+- Resized images to 224 × 224 pixels.
+- Prepared RGB image inputs.
+- Applied image preprocessing and augmentation.
+
+### 2. Model Development
+
+**Architecture: EfficientNetB0**
+
+- Used Transfer Learning.
+- Adapted the pretrained architecture for 38 output classes.
+- Fine-tuned the model to improve classification performance.
+- Saved the trained model for application inference.
+
+### 3. Model Evaluation
+
+Evaluated the model using validation data.
+
+Key evaluation areas:
+
+- Validation Accuracy
+- Classification Performance
+- Model Predictions
+- Class-wise Disease Recognition
+
+### 4. Application Development
+
+Developed an interactive Streamlit application.
+
+Main functionality:
+
+- Upload plant leaf images.
+- Process images for model inference.
+- Predict the corresponding plant disease category.
+- Display prediction results.
 
 ---
 
-## 🗂 Dataset
-**PlantVillage Dataset (Kaggle)**  
-- ~54,000 labeled images  
-- 38 plant disease categories  
-- Image formats: JPG / PNG  
+## 📊 Model Performance
 
-### Dataset Features
-- Leaf images of healthy and diseased plants  
-- Labels like:
-  - Tomato – Early Blight  
-  - Tomato – Late Blight  
-  - Corn – Healthy  
+<div align="center">
 
----
+<img src="https://img.shields.io/badge/VALIDATION_ACCURACY-95.86%25-00C853?style=for-the-badge"/>
 
-## ⚙️ Project Approach
+<br/><br/>
 
-### 1️⃣ Data Preparation
-- Resize images to `224 × 224`
-- Normalize pixel values `(0–1)`
-- Apply augmentation:
-  - Rotation
-  - Horizontal & vertical flip
-  - Zoom
-  - Brightness adjustment
+| Metric | Result |
+|---|---|
+| Model Architecture | EfficientNetB0 |
+| Classification Classes | 38 |
+| Training Samples | 43,444 |
+| Validation Samples | 10,861 |
+| Validation Accuracy | **95.86%** |
+| Input Resolution | 224 × 224 × 3 |
+
+</div>
+
+**Key Achievement:** Achieved 95.86% validation accuracy using an EfficientNetB0-based Deep Learning model across 38 plant disease categories.
 
 ---
 
-### 2️⃣ Model Development
-- Baseline CNN for initial benchmarking
-- Transfer Learning using:
-  - ResNet50
-  - EfficientNet
-  - VGG16
-- Fine-tuning final layers for higher accuracy
-- Save trained model for inference (`.h5 / .pt`)
+## 🛠️ Technologies & Tools
+
+| Category | Technologies |
+|---|---|
+| Programming | Python |
+| Deep Learning | TensorFlow, Keras |
+| Architecture | EfficientNetB0 |
+| Data Processing | NumPy |
+| Image Processing | Image preprocessing and augmentation |
+| Web Application | Streamlit |
+| Development | Jupyter Notebook, VS Code |
+| Version Control | Git, GitHub |
 
 ---
 
-### 3️⃣ Model Evaluation
-- Accuracy
-- Precision
-- Recall
-- F1-Score
-- Confusion Matrix
-- Classification Report
-- Grad-CAM visualization for model explainability
+## 📁 Project Structure
+
+```text
+plant-disease-detection/
+│
+├── models/
+│   └── plant_disease_v2/
+│       ├── best_model_finetuned.keras
+│       ├── class_names.json
+│       └── model weights
+│
+├── README.md
+│
+└── Application and training files
+```
+
+*Note: The model directory shown above represents the saved model artifacts. The complete repository may contain additional files and folders.*
 
 ---
 
-### 4️⃣ Web Application Development
-Built using **Streamlit / Flask** with features:
-- 📤 Image upload
-- 🔍 Real-time disease prediction
-- 📊 Confidence score display
-- 🔥 Grad-CAM heatmap visualization
-- 💡 Actionable recommendations  
-  *(Example: “Detected: Tomato Late Blight → Apply Fungicide XYZ”)*
+## 🚀 Key Skills Demonstrated
 
-streamlit run src\app_streamlit.py
-
----
-
-## 📊 Results
-- ✅ Disease classification accuracy **>90%**
-- ⚡ Real-time predictions with low latency
-- 🌐 Cloud-hosted and mobile-friendly
-- 🧠 Explainable AI using Grad-CAM
-- 🌾 Practical treatment recommendations integrated
+- Deep Learning
+- Computer Vision
+- Transfer Learning
+- EfficientNetB0
+- Image Classification
+- Image Preprocessing
+- Data Augmentation
+- Model Training and Evaluation
+- TensorFlow and Keras
+- Streamlit Application Development
 
 ---
 
-## 📈 Evaluation Metrics
+## 🌱 Real-World Applications
 
-### Model Metrics
-- Accuracy
-- Precision
-- Recall
-- F1-Score
+- Agricultural image classification.
+- Preliminary plant disease identification.
+- AI-based agricultural research.
+- Smart farming applications.
+- Educational demonstrations of Computer Vision.
 
-### System Metrics
-- Prediction latency
-- App responsiveness
-
-### Usability Metrics
-- Ease of use
-- Interface clarity
-- User interaction flow
+**Note:** Model predictions are intended for informational and educational purposes and should not replace professional agricultural diagnosis.
 
 ---
 
-## 🧪 Technologies Used
-- **Programming:** Python  
-- **Deep Learning:** TensorFlow, Keras, PyTorch  
-- **Models:** CNN, ResNet, EfficientNet, VGG16  
-- **Web Framework:** Streamlit / Flask  
-- **Visualization:** Matplotlib, Seaborn, Grad-CAM  
-- **Domain:** Computer Vision, Agriculture AI  
+## 🔮 Future Improvements
+
+- Improve class-wise model evaluation.
+- Explore additional model architectures.
+- Enhance prediction visualisation.
+- Improve application usability.
+- Investigate explainable AI techniques.
 
 ---
 
-## 📁 Project Deliverables
-- 📜 Source Code (Preprocessing, Training, Evaluation, App)
-- 🤖 Trained Model (`.h5 / .pt`)
-- 🌐 Web Application (Streamlit / Flask)
-- 📘 Project Report
-- 📊 Confusion Matrix & Grad-CAM Outputs
+## 👨‍💻 Author
+
+**Vinayak Kumar**
+
+Aspiring Junior Data Scientist | Machine Learning | Deep Learning
+
+- GitHub: [kumarvinayak10012004-glitch](https://github.com/kumarvinayak10012004-glitch)
+- LinkedIn: [Vinayak Kumar](https://www.linkedin.com/in/vinayak-kumar-561757377/)
+- Portfolio: [Visit Portfolio](https://kumarvinayak10012004-glitch.github.io/vinayak-portfolio/)
 
 ---
 
-## 📌 Project Guidelines
-- Use transfer learning for optimal performance
-- Store trained models separately for deployment
-- Keep application lightweight and responsive
-- Maintain clean documentation and modular code
+<div align="center">
 
----
+### ⭐ If you find this project interesting, consider giving it a star!
 
-## 👤 Author
-**Vinayak Kumar**  
-_Data Science | Machine Learning | Computer Vision_
+**LEARN • EXPERIMENT • BUILD • IMPROVE**
 
----
-
-## ⭐ If you like this project, give it a star!
+</div>
